@@ -75,9 +75,10 @@
             <a href="#project-rv32i"><span>03</span>RV32I / RTOS</a>
             <a href="#project-sxq"><span>04</span>SXQ-CPU</a>
             <a href="#project-mgpu"><span>05</span>M-GPU</a>
-            <a href="#project-synopsys"><span>06</span>Synopsys 夏校</a>
-            <a href="#project-touch"><span>07</span>Touch</a>
-            <a href="#project-galchat"><span>08</span>GalChat</a>
+            <a href="#project-npu"><span>06</span>CNN NPU</a>
+            <a href="#project-synopsys"><span>07</span>Synopsys 夏校</a>
+            <a href="#project-touch"><span>08</span>Touch</a>
+            <a href="#project-galchat"><span>09</span>GalChat</a>
           </nav>
         </div>
 
@@ -91,9 +92,9 @@
               <span class="role">主要负责人</span>
             </div>
             <div class="project-body">
-              接手前组内博士生半成品项目，快速掌握深度学习理论与 PyTorch等Python库，与团队成员协作完成模型优化。
+              本项目为光电实验室联合医院眼科合作者所做的真实科研课题，本人接手前组内博士生半成品项目，快速掌握深度学习理论与PyTorch等Python库，历经三个月更迭多个模型，完成数据集建构与清理、新数据集插入与验证、模型模块优化、模型参数微调与各类验证测试等多项任务。目前该课题已进入论文撰写工作阶段，本人作为共同第一作者。
 
-贡献：1. 重构训练/验证/测试流程，修正原评估方法缺陷，建立标准化评估规范，提升结果科学性；2. 创新改进并融合模型架构，使模型性能较初始版本提升 50% 以上；3.参与专利撰写与ARVO会议摘要撰写 (IOVS June 2026, Vol.67, Issue 7, 4636)。
+贡献：1. 重构训练/验证/测试流程，修正原评估方法缺陷，建立标准化评估规范，提升结果科学性；2. 创新改进并融合模型架构，使模型性能较初始版本提升 50% 以上；3.进行专利撰写与ARVO会议摘要撰写 (IOVS June 2026, Vol.67, Issue 7, 4636)。
             </div>
             <div class="paper-preview" aria-label="IOVS 文献摘要截图预览">
               <img
@@ -135,16 +136,16 @@
             <div class="project-topline">
               <div>
                 <p class="period">大一上</p>
-                <h3>从零完整构建FPGA上RV32I-CPU与配套RTOS</h3>
+                <h3>从零构建FPGA上RV32I-CPU与配套RTOS</h3>
               </div>
               <span class="role">我自己XD</span>
               <a class="repo-link" href="https://github.com/xiaomi0530/M-RV32I-CPU" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 M-RV32I-CPU GitHub 仓库">GitHub <img src="fig/ui/arrow-up-right.svg" alt="" width="14" height="14"></a>
             </div>
             <p class="project-intro">
-              自学CPU架构与Verilog等必备知识，基于 Xilinx Artix-7 FPGA 搭建的 RV32I 处理器与系统平台，围绕指令流水、数据通路、CSR/中断控制、总线互联和外设访问完成从 CPU 到 SoC 的完整实现。工程使用 100MHz 板载时钟，经时钟管理生成 50MHz 核心时钟与 25MHz VGA 时钟，整合 UART、VGA、microSD SPI、PS/2 鼠标、PWM 音频、定时器、RAM/ROM 等模块。
+              自学CPU架构与Verilog等必备知识，基于 Xilinx Artix-7 FPGA 搭建 RV32I CPU与RTOS平台，围绕指令流水、数据通路、CSR/中断控制、总线互联和外设访问完成FPGA上从 CPU 到 SoC 的完整实现。工程使用 100MHz 板载时钟，经时钟管理生成 50MHz 核心时钟与 25MHz VGA 时钟，整合 UART、VGA、microSD SPI、PS/2 鼠标、PWM 音频、定时器、RAM/ROM 等模块。
             </p>
             <p class="project-intro">
-              此外，配套轻量级RTOS，支持终端、窗口切换、贪吃蛇等交互应用，并可从SD卡加载运行 .bin 应用、音频与视频文件直接运行，使CPU具备完整嵌入式系统交互能力。
+              此外，Vibe Coding配套轻量级RTOS，支持终端、窗口切换、贪吃蛇等交互应用，并可从SD卡加载运行 .bin 应用、音频与视频文件直接运行，使CPU具备完整嵌入式系统交互能力。
             </p>
             <div class="media-showcase cpu-media-showcase" aria-label="RV32I CPU 视频展示">
               <div class="cpu-video-block cpu-video-lead">
@@ -186,9 +187,9 @@
               <a class="repo-link" href="https://github.com/xiaomi0530/SXQ-RV32IM-CPU" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 SXQ-RV32IM-CPU GitHub 仓库">GitHub <img src="fig/ui/arrow-up-right.svg" alt="" width="14" height="14"></a>
             </div>
             <div class="project-body">
-              设计并实现支持RISC-V32IM指令集、工作在100MHz的FPGA上单发射准六级流水线CPU。最终达到2.76 CoreMark/MHz，LUT仅约3600个，动态功耗0.231W，达到单发射低功耗处理器的高性能水平；同时完成各类时序优化，保证功能复杂化下时序收敛。
+              设计并实现支持RISC-V32IM指令集、工作在100MHz的FPGA上单发射动态深度流水线CPU。最终达到2.76 CoreMark/MHz，LUT仅约3600个，动态功耗0.231W，达到单发射低功耗处理器的高性能水平；同时完成各类时序优化，保证功能复杂化下时序收敛。
 
-贡献：1. 指导两名零基础队员掌握FPGA与CPU设计基础；2. 撰写实现基本的CPU架构，与团队合作提出并实现5种创新优化方法，充分利用FPGA片上资源特性，使性能提升近40%，最终在Artix7 FPGA板上上板验证跑分。
+贡献：1. 指导两名零基础队员掌握FPGA与CPU设计基础；2. 撰写实现基本的CPU架构，与团队合作提出并实现5种创新优化方法，充分利用FPGA片上资源特性，使性能较标准版本提升近40%，最终在Artix7 FPGA板上上板验证跑分。
             </div>
             <div class="sxq-visuals" aria-label="核心创新点示意">
               <p class="sxq-label">核心创新点示意</p>
@@ -225,16 +226,16 @@
             <div class="project-topline">
               <div>
                 <p class="period">大二上</p>
-                <h3>从零构建 FPGA 图形渲染器 M-GPU</h3>
+                <h3>从零构建FPGA上小型图形渲染GPU</h3>
               </div>
               <span class="role">我自己XD</span>
               <a class="repo-link" href="https://github.com/xiaomi0530/M-GPU" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 M-GPU GitHub 仓库">GitHub <img src="fig/ui/arrow-up-right.svg" alt="" width="14" height="14"></a>
             </div>
             <p class="project-intro">
-              从零自学图形渲染原理，使用 Verilog 在 Xilinx Artix-7 FPGA 上构建 M-GPU，逐步实现顶点变换、三角形光栅化、颜色插值、片元 FIFO 与帧缓冲写回，并接入 640×480 VGA 显示。围绕定点运算、模块握手与存储访问打通从三维顶点到屏幕像素的完整链路，展示开屏、太空场景、轨道运动与角色模型等画面。
+              基于 Xilinx Artix-7 FPGA 搭建 GPU 图形渲染与 VGA 显示平台，围绕顶点变换、三角形光栅化、颜色插值、片元 FIFO 与帧缓冲写回，完成从三维顶点到屏幕像素的完整图形流水线。工程接入VGA 显示，以定点运算、模块握手与存储访问打通渲染链路。
             </p>
             <p class="project-intro">
-              后续加入 320×240 双缓冲渲染与垂直消隐换帧，以 RGB332 格式存储画面并放大输出；配套 Python 场景生成与帧缓冲查看工具，通过 RTL 仿真逐像素比对参考结果，结合 Vivado 综合与布局布线完成资源、时序检查，持续探索图形流水线与 FPGA 硬件实现。
+              加入 320×240 双缓冲渲染与垂直消隐换帧，采用 RGB332 格式存储画面并放大输出；此外，配套Python 场景生成与帧缓冲查看工具，通过 RTL 仿真逐像素比对参考结果，结合 Vivado 综合与布局布线完成资源、时序检查，持续探索图形流水线与 FPGA 硬件实现。最终与先前集创赛的 CPU 平台互联通信，在 M-GPU 上完成帧率更高、可玩性更强的 RTOS 与配套游戏设计。
             </p>
             <div class="media-showcase mgpu-media-showcase" aria-label="M-GPU 视频展示">
               <div class="cpu-media-row">
@@ -276,16 +277,60 @@
             </div>
           </article>
 
+          <article class="project-card" id="project-npu">
+            <div class="project-topline">
+              <div>
+                <p class="period">大二上</p>
+                <h3>从零构建FPGA上卷积神经网络NPU</h3>
+              </div>
+              <span class="role">我自己XD</span>
+            </div>
+            <p class="project-intro">
+              基于 Xilinx Artix-7 FPGA 搭建卷积神经网络 NPU 与图像分类系统，使用 SystemVerilog 手写乘加、点乘、神经元、卷积、池化、全连接及 Argmax 等核心 RTL，完成从底层算子到完整 CNN 推理的硬件实现。采用 INT8 权重与特征、INT32 累加及重量化，通过输出通道并行、输入特征共享和权重打包读取组织计算，结合滑动窗口、同步 RAM 访问与层间握手，实现四层卷积、三层池化及全连接计算。
+            </p>
+            <p class="project-intro">
+              此外，配套 PyTorch 模型训练、量化与参数导出流程，通过 RTL 仿真逐层比对 Python 整数模型，50MHz 配置下核心单次推理约 11.35ms。工程接入 OV2640 摄像头，将采集画面裁剪、缩小为 56×56 RGB 输入，经 UART 回传缩略图与分类结果，最终在 Nexys A7-100T 开发板上完成 15 类角色识别的实物演示。
+            </p>
+            <div class="media-showcase npu-showcase" aria-label="CNN NPU 实机演示与架构图">
+              <div class="cpu-video-block npu-demo">
+                <figure class="media-item media-video npu-video">
+                  <video autoplay muted loop playsinline controls preload="metadata" aria-label="CNN NPU 摄像头采集与角色识别实机演示">
+                    <source src="fig/M-CNN-NPU/demo_h264.mp4" type="video/mp4">
+                  </video>
+                </figure>
+                <p class="media-note cpu-note">实机演示 · OV2640 摄像头采集与 15 类角色识别</p>
+              </div>
+              <figure class="image-plate">
+                <div class="media-item npu-diagram">
+                  <img src="fig/M-CNN-NPU/fpga-system.png" alt="CNN NPU 的摄像头采集、图像预处理、推理与串口回传系统架构" width="4200" height="1012" loading="lazy" decoding="async">
+                </div>
+                <figcaption>FPGA 系统架构 · 摄像头采集、图像预处理、NPU 推理与串口结果回传</figcaption>
+              </figure>
+              <figure class="image-plate">
+                <div class="media-item npu-diagram">
+                  <img src="fig/M-CNN-NPU/cnn-network.png" alt="56×56 RGB 输入经过四层卷积、三层池化与全连接完成 15 类识别的 CNN 网络结构" width="3850" height="783" loading="lazy" decoding="async">
+                </div>
+                <figcaption>CNN 网络结构 · 四层卷积、三层池化与全连接分类</figcaption>
+              </figure>
+              <figure class="image-plate">
+                <div class="media-item npu-diagram">
+                  <img src="fig/M-CNN-NPU/parallel-convolution.png" alt="卷积并行数据通路：共享输入，12 个输出通道独立乘加与重量化" width="1510" height="807" loading="lazy" decoding="async">
+                </div>
+                <figcaption>卷积并行数据通路 · 共享输入、权重打包与输出通道并行</figcaption>
+              </figure>
+            </div>
+          </article>
+
           <article class="project-card" id="project-synopsys">
             <div class="project-topline">
               <div>
                 <p class="period">大一下</p>
                 <h3>2026 Synopsys 全流程 IC 设计暑期学校</h3>
               </div>
-              <span class="role">单日之星 + 优秀学员</span>
+              <span class="role">单日之星 + 优秀学员 + 新思科技明日工程师奖</span>
             </div>
             <div class="project-body">
-              在Synopsys工程师指导下，使用VCS、Verdi、SpyGlass、Fusion Compiler、Formality、PrimeTime、StarRC、IC Validator、TestMAX、PrimePower/RedHawk等工具完成数字芯片从RTL到GDSII全流程，覆盖前仿真、逻辑综合、物理实现、形式验证、时序签核、物理验证、可测性设计及功耗/IR-EM分析；模拟部分使用Custom Compiler完成原理图与版图设计，StarRC提取寄生参数，ICV进行物理验证，TotemSC与ParagonX完成可靠性/IR分析及后仿真。最终通过DRC/LVS并达成时序收敛，功耗满足指标。掌握前后端全链路协同与迭代优化方法，积累工程实战经验，获评单日之星与暑期培训优秀学员。
+              在Synopsys工程师指导下，使用VCS、Verdi、SpyGlass、Fusion Compiler、Formality、PrimeTime、StarRC、IC Validator、TestMAX、PrimePower/RedHawk等工具完成数字/模拟芯片全流程设计。数字部分覆盖前仿真、逻辑综合、物理实现、形式验证、时序签核、物理验证、可测性设计及功耗/IR-EM分析；模拟部分使用Custom Compiler完成原理图与版图设计，StarRC提取寄生参数，ICV进行物理验证，TotemSC与ParagonX完成可靠性/IR分析及后仿真，最终通过DRC/LVS并达成时序收敛，功耗满足指标。掌握前后端全链路协同与迭代优化方法，积累工程实战经验，获评单日之星与暑期培训优秀学员。最终在Synopsys未来开发者大会上荣获新思科技明日工程师奖。
             </div>
             <div class="media-showcase syn-showcase" aria-label="Synopsys 夏校图片展示">
               <figure class="syn-figure syn-hero">
@@ -420,7 +465,7 @@
             </div>
             <div class="skill-item">
               <h4>硬件语言</h4>
-              <p>掌握Verilog语言。</p>
+              <p>掌握Verilog语言，基本掌握System Verilog。</p>
             </div>
             <div class="skill-item">
               <h4>软件使用</h4>
@@ -428,7 +473,7 @@
             </div>
             <div class="skill-item">
               <h4>AI 使用</h4>
-              <p>愿意拥抱AI工具进行答疑解惑与Agent辅助工作，使用过Deepseek、ChatGPT、Gemini、Claude与Codex，具备一定Vibe Coding能力与标准化AI Agent使用与管理工作流的能力。</p>
+              <p>愿意拥抱AI工具进行答疑解惑与Agent辅助工作，使用过Deepseek、ChatGPT、Gemini、Claude与Codex（目前稳定使用Codex(GPT)），具备一定Vibe Coding能力与标准化AI Agent使用与管理工作流的能力，Vibe Coding过Touch（将每一次线下见面变成可记录的打卡）、GalChat（将所有实时微信QQ聊天实时转换为Galgame）、MusChat（给线下聊天根据聊天内容实时配乐）等电脑端与手机端软件。</p>
             </div>
           </article>
 
@@ -442,7 +487,7 @@
             </div>
             <div class="skill-item skill-item-accent">
               <h4>兴趣爱好</h4>
-              <p>从小学习小提琴，掌握木吉他、电吉他、钢琴、长笛等乐器，古典流行都喜欢，在自组校园乐队（已一年有余）中担任节奏吉他手与小提琴手，有过多次商演经历；爱看各类小说（尤其科幻与悬疑推理），喜欢中西诗歌词曲与其他各类文学作品。</p>
+              <p>从小学习小提琴，掌握木吉他、电吉他、钢琴、长笛等乐器，古典流行都喜欢，曾在自组校园乐队（一年左右）中担任节奏吉他手与小提琴手，有过多次商演经历；爱看各类小说（尤其科幻与悬疑推理），喜欢中西诗歌词曲与其他各类文学作品。</p>
             </div>
           </article>
         </div>

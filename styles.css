@@ -80,6 +80,10 @@ time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums;
 .media-video { aspect-ratio: 16 / 9; background: #181c1a; }
 .media-video video { object-fit: contain; }
 .mgpu-media-showcase .media-video { aspect-ratio: 4 / 3; }
+.npu-showcase { gap: 24px; }
+.npu-demo { width: min(100%, 360px); }
+.npu-video { aspect-ratio: 9 / 16; }
+.npu-diagram img { height: auto; }
 .media-featured { aspect-ratio: 16 / 8.2; }
 .media-featured img { object-fit: contain; }
 .media-scroll-preview { height: 400px; overflow: auto; }
