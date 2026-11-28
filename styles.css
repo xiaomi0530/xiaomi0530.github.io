@@ -33,7 +33,7 @@ img, video { display: block; max-width: 100%; }
 .summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; color: var(--muted); }
 .status-pill { display: inline-flex; align-items: center; gap: 6px; width: fit-content; flex-shrink: 0; color: var(--accent); font-size: 12px; font-weight: 500; vertical-align: middle; }
 .status-pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.profile-grid { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 24px; font-size: 13px; }
+.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; margin-top: 24px; font-size: 13px; }
 .profile-grid div { min-width: 0; }
 .profile-grid dt { color: var(--muted); font-size: 12px; }
 .profile-grid dd { margin: 2px 0 0; overflow-wrap: anywhere; }
@@ -214,7 +214,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   h1 { font-size: 28px; }
   .avatar-mark { position: absolute; top: 0; right: 0; width: 80px; height: 80px; }
   .summary { margin-top: 26px; font-size: 15px; gap: 4px 12px; }
-  .profile-grid { display: grid; gap: 12px; margin-top: 18px; }
+  .profile-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
   .section { display: block; padding: 28px 0 36px; }
   .section-heading { position: static; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 26px; }
   .section-heading::before { margin: 0 2px 0 0; }
