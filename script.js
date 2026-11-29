@@ -2,6 +2,17 @@ const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const previewVideos = [...document.querySelectorAll("video[autoplay]")];
+function updateVideoMotion() {
+  previewVideos.forEach((video) => {
+    video.autoplay = !reducedMotion.matches;
+    video.loop = !reducedMotion.matches;
+    if (reducedMotion.matches) video.pause();
+  });
+}
+updateVideoMotion();
+reducedMotion.addEventListener("change", updateVideoMotion);
+
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver((entries, currentObserver) => {
     entries.forEach((entry) => {
