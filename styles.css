@@ -93,9 +93,12 @@ time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums;
 .media-video video { object-fit: contain; }
 .mgpu-media-showcase { gap: 16px; }
 .cpu-video, .mgpu-media-showcase .media-video { aspect-ratio: 4 / 3; }
-.npu-showcase { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr); gap: 18px 24px; align-items: start; }
-.npu-demo { grid-row: span 2; }
+.npu-showcase { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 18px 24px; }
+.npu-demo { grid-row: span 2; align-self: start; }
+.npu-demo .media-note { text-wrap: balance; }
 .npu-video { aspect-ratio: 9 / 16; }
+.npu-showcase .image-plate { display: grid; grid-template-rows: 1fr auto; }
+.npu-diagram { display: grid; align-items: center; }
 .npu-diagram img { height: auto; }
 .media-featured { aspect-ratio: 16 / 8.2; }
 .media-featured img { object-fit: contain; }
