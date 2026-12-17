@@ -61,7 +61,7 @@ window.addEventListener("scroll", () => {
 window.addEventListener("resize", updateNavigation);
 updateNavigation();
 
-document.querySelectorAll(".paper-preview, .media-scroll-preview, .sxq-frame:not(.sxq-frame-static), .touch-card, .food-strip")
+document.querySelectorAll(".paper-preview, .media-scroll-preview, .sxq-frame:not(.sxq-frame-static), .food-strip")
   .forEach((preview) => {
     preview.tabIndex = 0;
     if (!preview.hasAttribute("aria-label")) {
@@ -71,7 +71,7 @@ document.querySelectorAll(".paper-preview, .media-scroll-preview, .sxq-frame:not
   });
 
 // Attach captions outside scroll frames so labels stay visible while reading.
-const plates = document.querySelectorAll(".paper-preview, .media-item:has(img), .touch-card, .sxq-frame, .instrument-preview");
+const plates = document.querySelectorAll(".paper-preview, .media-item:has(img), .sxq-frame, .instrument-preview");
 plates.forEach((frame, index) => {
   const img = frame.querySelector("img");
   let caption = frame.parentElement.querySelector(":scope > figcaption");
@@ -93,7 +93,7 @@ plates.forEach((frame, index) => {
   caption.prepend(number);
   if (img.getAttribute("src").includes("BBCPU_evl")) frame.classList.add("bbc-evaluation");
 
-  if (frame.matches(".paper-preview, .media-scroll-preview, .touch-card, .sxq-frame:not(.sxq-frame-static), .instrument-preview")) {
+  if (frame.matches(".paper-preview, .media-scroll-preview, .sxq-frame:not(.sxq-frame-static), .instrument-preview")) {
     const track = document.createElement("div");
     track.className = "preview-progress";
     track.setAttribute("aria-hidden", "true");

@@ -85,8 +85,6 @@
             <a href="#project-mgpu"><span>05</span>M-GPU</a>
             <a href="#project-npu"><span>06</span>CNN NPU</a>
             <a href="#project-synopsys"><span>07</span>Synopsys 夏校</a>
-            <a href="#project-touch"><span>08</span>Touch</a>
-            <a href="#project-galchat"><span>09</span>GalChat</a>
           </nav>
         </div>
 
@@ -156,7 +154,7 @@
               此外，Vibe Coding配套轻量级RTOS，支持终端、窗口切换、贪吃蛇等交互应用，并可从SD卡加载运行 .bin 应用、音频与视频文件直接运行，使CPU具备完整嵌入式系统交互能力。
             </p>
             <div class="media-showcase cpu-media-showcase" aria-label="RV32I CPU 视频展示">
-              <div class="cpu-video-block cpu-video-lead">
+              <div class="cpu-video-block">
                 <figure class="media-item media-video cpu-video">
                   <video autoplay muted loop playsinline controls preload="metadata" poster="fig/M-CPU/Boot_poster.jpg">
                     <source src="fig/M-CPU/Boot_small.mp4" type="video/mp4">
@@ -164,23 +162,21 @@
                 </figure>
                 <p class="media-note cpu-note">开机！</p>
               </div>
-              <div class="cpu-media-row">
-                <div class="cpu-video-block">
-                  <figure class="media-item media-video cpu-video">
+              <div class="cpu-video-block">
+                <figure class="media-item media-video cpu-video">
                   <video autoplay muted loop playsinline controls preload="metadata" poster="fig/M-CPU/SD_File_system_poster.jpg">
                     <source src="fig/M-CPU/SD_File_system.mp4" type="video/mp4">
                   </video>
-                  </figure>
-                  <p class="media-note cpu-note">基于SD卡的文件管理系统展示</p>
-                </div>
-                <div class="cpu-video-block">
-                  <figure class="media-item media-video cpu-video">
+                </figure>
+                <p class="media-note cpu-note">基于SD卡的文件管理系统展示</p>
+              </div>
+              <div class="cpu-video-block">
+                <figure class="media-item media-video cpu-video">
                   <video autoplay muted loop playsinline controls preload="metadata" poster="fig/M-CPU/Run_Gamebin_poster.jpg">
                     <source src="fig/M-CPU/Run_Gamebin.mp4" type="video/mp4">
                   </video>
-                  </figure>
-                  <p class="media-note cpu-note">可以运行SD卡中的.bin文件——starwar小游戏为例</p>
-                </div>
+                </figure>
+                <p class="media-note cpu-note">从 SD 卡运行 starwar 小游戏（.bin）</p>
               </div>
             </div>
           </article>
@@ -320,12 +316,6 @@
                 </div>
                 <figcaption>CNN 网络结构 · 四层卷积、三层池化与全连接分类</figcaption>
               </figure>
-              <figure class="image-plate">
-                <div class="media-item npu-diagram">
-                  <img src="fig/M-CNN-NPU/parallel-convolution.png" alt="卷积并行数据通路：共享输入，12 个输出通道独立乘加与重量化" width="1510" height="807" loading="lazy" decoding="async">
-                </div>
-                <figcaption>卷积并行数据通路 · 共享输入、权重打包与输出通道并行</figcaption>
-              </figure>
             </div>
           </article>
 
@@ -383,72 +373,6 @@
               </div>
             </div>
           </article>
-
-          <article class="project-card" id="project-touch">
-            <div class="project-topline">
-              <div>
-                <p class="period">大一下</p>
-                <h3>Touch—— 记录每一次真实见面</h3>
-              </div>
-              <span class="role">VibeCoding独立开发</span>
-              <a class="repo-link" href="https://github.com/xiaomi0530/Touch-App" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 Touch-App GitHub 仓库">GitHub <img src="fig/ui/arrow-up-right.svg" alt="" width="14" height="14"></a>
-            </div>
-            <div class="project-body">
-              灵光一闪，使用Codex快速开发Touch应用。<br>Codex自述：Touch 是一款面向线下真实社交记录的 Android 应用，围绕 NFC 见面记录、好友管理、个人名片展示、日历回顾、互动徽章和图文打包分享组织功能，帮助把“见过谁、何时见过、留下了什么”整理成可持续回看的个人关系档案，减少手动记录成本并保持流程清晰稳定；客户端使用 Kotlin 与 Jetpack Compose 构建，围绕主界面、好友、成就、传图和我的等模块组织功能，NFC Reader / HCE 负责近距离碰一碰的交互，配套本地开发后端提供注册登录、账号信息、头像上传、见面记录和设备注册等接口，并用 SQLite 与令牌机制处理基础数据管理。
-            </div>
-            <div class="touch-showcase" aria-label="Touch 应用截图展示">
-              <div class="touch-strip">
-                <figure class="touch-card">
-                  <img src="fig/Touch/Touch_1.jpg" alt="Touch 主界面截图">
-                </figure>
-                <figure class="touch-card">
-                  <img src="fig/Touch/Touch_4.jpg" alt="Touch 我的页面截图">
-                </figure>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" id="project-galchat">
-            <div class="project-topline">
-              <div>
-                <p class="period">大二上</p>
-                <h3>GalChat—— Galgame 式桌面聊天应用</h3>
-              </div>
-              <span class="role">VibeCoding独立开发</span>
-            </div>
-            <p class="project-intro">
-              基于 Electron、React 与 TypeScript 开发 Windows 桌面应用，将真实聊天以 Galgame 的角色立绘、场景与逐字台词呈现。通过 Windows UI Automation 接入用户绑定的微信／QQ 独立私聊窗口，支持消息读取、回复发送、多会话管理、聊天记录导入与履历检索；整合八名角色、96 张表情图与六种动作，并按联系人保存角色、场景和阅读进度。
-            </p>
-            <p class="project-intro">
-              接入 DeepSeek 生成回复建议与受控表情、动作指令，实现台词与角色演出的同步呈现。围绕异步请求设计会话版本校验、超时降级与过期结果丢弃机制，发送环节加入目标窗口核验、重复请求防护和回显确认；采用 SQLite 本地持久化、系统安全存储保护 API Key，并通过 Electron 沙箱与受限 IPC 隔离界面和系统能力，配套业务单测、界面回归及 Windows 安装包构建。
-            </p>
-            <div class="media-showcase galchat-showcase" aria-label="GalChat 应用截图展示">
-              <figure class="image-plate">
-                <div class="media-item">
-                  <img src="fig/GalChat/1.png" alt="GalChat 夜景中的角色立绘与逐字对话界面" width="2138" height="1295" loading="lazy" decoding="async">
-                </div>
-                <figcaption>角色立绘与沉浸式对话</figcaption>
-              </figure>
-              <figure class="image-plate">
-                <div class="media-item">
-                  <img src="fig/GalChat/2.png" alt="GalChat 根据聊天上下文生成的三条回复建议" width="2138" height="1295" loading="lazy" decoding="async">
-                </div>
-                <figcaption>AI 回复建议与手动输入</figcaption>
-              </figure>
-              <figure class="image-plate">
-                <div class="media-item">
-                  <img src="fig/GalChat/3.png" alt="GalChat 日间场景、角色切换与消息发送回显" width="2138" height="1295" loading="lazy" decoding="async">
-                </div>
-                <figcaption>角色、场景与发送回显</figcaption>
-              </figure>
-              <figure class="image-plate">
-                <div class="media-item">
-                  <img src="fig/GalChat/4.png" alt="GalChat 角色表情与上下文回复选项展示" width="2138" height="1295" loading="lazy" decoding="async">
-                </div>
-                <figcaption>表情演出与上下文回复</figcaption>
-              </figure>
-            </div>
-          </article>
         </div>
       </section>
 
@@ -481,7 +405,7 @@
             </div>
             <div class="skill-item">
               <h4>AI 使用</h4>
-              <p>愿意拥抱AI工具进行答疑解惑与Agent辅助工作，使用过Deepseek、ChatGPT、Gemini、Claude与Codex（目前稳定使用Codex(GPT)），具备一定Vibe Coding能力与标准化AI Agent使用与管理工作流的能力，Vibe Coding过Touch（将每一次线下见面变成可记录的打卡）、GalChat（将所有实时微信QQ聊天实时转换为Galgame）、MusChat（给线下聊天根据聊天内容实时配乐）等电脑端与手机端软件。</p>
+              <p>愿意拥抱AI工具进行答疑解惑与Agent辅助工作，使用过Deepseek、ChatGPT、Gemini、Claude与Codex（目前稳定使用Codex(GPT)），具备一定Vibe Coding能力与标准化AI Agent使用与管理工作流的能力，曾使用 AI 辅助开发 MusChat，根据线下聊天内容实时配乐。</p>
             </div>
           </article>
 
