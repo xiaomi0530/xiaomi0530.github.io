@@ -2,12 +2,26 @@ const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const previewVideos = [...document.querySelectorAll("video[autoplay]")];
+const previewVideos = document.querySelectorAll("video");
+const videoObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    const video = entry.target;
+    if (!entry.isIntersecting) {
+      video.pause();
+    } else if (!reducedMotion.matches && video.muted) {
+      video.play().catch((error) => {
+        // Autoplay can be blocked, or interrupted when scrolling past the video.
+        if (error.name !== "NotAllowedError" && error.name !== "AbortError") throw error;
+      });
+    }
+  }
+});
 function updateVideoMotion() {
+  videoObserver.disconnect();
   previewVideos.forEach((video) => {
-    video.autoplay = !reducedMotion.matches;
     video.loop = !reducedMotion.matches;
     if (reducedMotion.matches) video.pause();
+    else videoObserver.observe(video);
   });
 }
 updateVideoMotion();
@@ -150,7 +164,13 @@ function zoomImage(factor) {
   stage.scrollTo(Math.max(0, x * scale / previous - stage.clientWidth / 2),
     Math.max(0, y * scale / previous - stage.clientHeight / 2));
 }
-canvasImage.addEventListener("load", fitImage);
+canvasImage.addEventListener("load", () => {
+  if (!viewer.open) return;
+  if (scale === 1) fitImage();
+  if (sourceImage.dataset.full && canvasImage.currentSrc === sourceImage.src) {
+    canvasImage.src = sourceImage.dataset.full;
+  }
+});
 canvasImage.draggable = false;
 document.querySelectorAll(".project-card img:not(.repo-link img), .interest-panel img").forEach((img) => {
   img.classList.add("zoomable");
@@ -161,6 +181,7 @@ document.querySelectorAll(".project-card img:not(.repo-link img), .interest-pane
   const open = (event) => {
     event.preventDefault();
     sourceImage = img;
+    scale = 1;
     canvasImage.alt = img.alt;
     viewer.querySelector("#viewer-title").textContent = img.alt;
     canvasImage.src = img.currentSrc || img.src;
